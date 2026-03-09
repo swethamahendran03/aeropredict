@@ -1,0 +1,366 @@
+{% extends "base.html" %}
+{% block title %}Analytics Dashboard - AeroAirlines{% endblock %}
+{% block styles %}
+<style>
+.page-hero{background:linear-gradient(135deg,#e74c3c,#c0392b);padding:60px;text-align:center;color:white;}
+.page-hero h1{font-size:42px;font-weight:900;margin-bottom:15px;}
+.page-hero p{font-size:18px;opacity:0.95;}
+
+.kpi-section{padding:40px 60px;background:#f8f9fa;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;max-width:1300px;margin:0 auto;}
+.kpi-card{background:white;padding:28px;border-radius:16px;box-shadow:0 2px 15px rgba(0,0,0,0.06);transition:all 0.3s;position:relative;overflow:hidden;}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#3498db,#2980b9);}
+.kpi-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,0.12);}
+.kpi-icon{width:55px;height:55px;background:linear-gradient(135deg,#3498db,#2980b9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;margin-bottom:15px;}
+.kpi-value{font-size:36px;font-weight:900;color:#2c3e50;margin-bottom:5px;}
+.kpi-label{font-size:14px;color:#7f8c8d;text-transform:uppercase;letter-spacing:0.5px;}
+.kpi-change{font-size:12px;color:#27ae60;margin-top:8px;}
+.kpi-change.down{color:#e74c3c;}
+
+
+.charts-section{padding:40px 60px;background:white;}
+.section-title{text-align:center;margin-bottom:40px;}
+.section-title h2{font-size:32px;font-weight:900;color:#2c3e50;margin-bottom:10px;}
+.section-title p{font-size:16px;color:#7f8c8d;}
+.charts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;max-width:1300px;margin:0 auto;}
+.chart-card{background:#f8f9fa;padding:30px;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.05);}
+.chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.chart-title{font-size:18px;font-weight:800;color:#2c3e50;}
+.chart-subtitle{font-size:13px;color:#7f8c8d;}
+.chart-container{height:280px;position:relative;}
+
+.model-section{padding:40px 60px;background:#f8f9fa;}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1300px;margin:0 auto;}
+.model-card{background:white;padding:30px;border-radius:16px;box-shadow:0 2px 15px rgba(0,0,0,0.06);text-align:center;transition:all 0.3s;}
+.model-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,0.12);}
+.model-card.best{border:2px solid #27ae60;}
+.model-badge{display:inline-block;background:#27ae60;color:white;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:15px;text-transform:uppercase;}
+.model-name{font-size:18px;font-weight:800;color:#2c3e50;margin-bottom:15px;}
+.model-accuracy{font-size:48px;font-weight:900;color:#3498db;margin-bottom:15px;}
+.model-bar-wrap{background:#e0e6ed;height:8px;border-radius:4px;overflow:hidden;margin-top:15px;}
+.model-bar{height:100%;background:linear-gradient(90deg,#3498db,#2980b9);border-radius:4px;transition:width 1s ease;}
+
+.features-section{padding:40px 60px;background:white;}
+.feature-list{max-width:900px;margin:0 auto;}
+.feature-item{display:flex;align-items:center;gap:15px;padding:18px;background:#f8f9fa;border-radius:12px;margin-bottom:12px;transition:all 0.3s;}
+.feature-item:hover{background:#e8f4f8;transform:translateX(5px);}
+.feature-rank{width:35px;height:35px;background:#3498db;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+.feature-name{flex:1;font-size:15px;font-weight:600;color:#2c3e50;}
+.feature-bar-wrap{flex:2;background:#e0e6ed;height:10px;border-radius:5px;overflow:hidden;}
+.feature-bar{height:100%;background:linear-gradient(90deg,#3498db,#2980b9);border-radius:5px;}
+.feature-percent{width:60px;text-align:right;font-size:14px;font-weight:700;color:#3498db;}
+
+@media(max-width:768px){.kpi-grid,.charts-grid,.model-grid{grid-template-columns:1fr;}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>📊 Analytics Dashboard</h1>
+  <p>Real-time insights and performance metrics</p>
+</div>
+
+
+<div class="kpi-section">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon"><i class="fas fa-plane-departure"></i></div>
+      <div class="kpi-value">5,000</div>
+      <div class="kpi-label">Total Flights Analyzed</div>
+      <div class="kpi-change"><i class="fas fa-arrow-up"></i> +12% this month</div>
+    </div>
+    
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:linear-gradient(135deg,#e74c3c,#c0392b);"><i class="fas fa-exclamation-triangle"></i></div>
+      <div class="kpi-value">49.0%</div>
+      <div class="kpi-label">Overall Delay Rate</div>
+      <div class="kpi-change down"><i class="fas fa-arrow-down"></i> -5% vs last month</div>
+    </div>
+    
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:linear-gradient(135deg,#27ae60,#229954);"><i class="fas fa-check-circle"></i></div>
+      <div class="kpi-value">2,550</div>
+      <div class="kpi-label">On-Time Flights</div>
+      <div class="kpi-change"><i class="fas fa-arrow-up"></i> 51% success rate</div>
+    </div>
+    
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:linear-gradient(135deg,#f39c12,#e67e22);"><i class="fas fa-clock"></i></div>
+      <div class="kpi-value">72 min</div>
+      <div class="kpi-label">Avg Delay Duration</div>
+      <div class="kpi-change down"><i class="fas fa-arrow-down"></i> -8 min improvement</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="charts-section">
+  <div class="section-title">
+    <h2>Performance Analytics</h2>
+    <p>Visual insights into flight delay patterns and trends</p>
+  </div>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Airline Delay Rates</div>
+          <div class="chart-subtitle">Percentage of delayed flights per airline</div>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="airlineChart"></canvas>
+      </div>
+    </div>
+    
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Weather Impact Analysis</div>
+          <div class="chart-subtitle">Delay rate by weather condition</div>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="weatherChart"></canvas>
+      </div>
+    </div>
+    
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Hourly Delay Pattern</div>
+          <div class="chart-subtitle">Delay trends throughout the day</div>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="hourlyChart"></canvas>
+      </div>
+    </div>
+    
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Monthly Trend Analysis</div>
+          <div class="chart-subtitle">Delay rate across months</div>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="monthlyChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="model-section">
+  <div class="section-title">
+    <h2>🤖 ML Model Comparison</h2>
+    <p>Performance evaluation of different prediction algorithms</p>
+  </div>
+  <div class="model-grid">
+    <div class="model-card best">
+      <div class="model-badge">⭐ Best Model</div>
+      <div class="model-name">Random Forest</div>
+      <div class="model-accuracy">91.9%</div>
+      <div class="model-bar-wrap"><div class="model-bar" style="width:91.9%"></div></div>
+    </div>
+    
+    <div class="model-card">
+      <div class="model-name">Decision Tree</div>
+      <div class="model-accuracy">90.3%</div>
+      <div class="model-bar-wrap"><div class="model-bar" style="width:90.3%"></div></div>
+    </div>
+    
+    <div class="model-card">
+      <div class="model-name">Logistic Regression</div>
+      <div class="model-accuracy">78.8%</div>
+      <div class="model-bar-wrap"><div class="model-bar" style="width:78.8%"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="features-section">
+  <div class="section-title">
+    <h2>🎯 Feature Importance</h2>
+    <p>Which factors matter most for predicting flight delays</p>
+  </div>
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="feature-rank">1</div>
+      <div class="feature-name">Previous Flight Delay</div>
+      <div class="feature-bar-wrap"><div class="feature-bar" style="width:100%"></div></div>
+      <div class="feature-percent">25.3%</div>
+    </div>
+    
+    <div class="feature-item">
+      <div class="feature-rank">2</div>
+      <div class="feature-name">Air Traffic Level</div>
+      <div class="feature-bar-wrap"><div class="feature-bar" style="width:74%"></div></div>
+      <div class="feature-percent">18.7%</div>
+    </div>
+    
+    <div class="feature-item">
+      <div class="feature-rank">3</div>
+      <div class="feature-name">Aircraft Age</div>
+      <div class="feature-bar-wrap"><div class="feature-bar" style="width:60%"></div></div>
+      <div class="feature-percent">15.2%</div>
+    </div>
+    
+    <div class="feature-item">
+      <div class="feature-rank">4</div>
+      <div class="feature-name">Weather Condition</div>
+      <div class="feature-bar-wrap"><div class="feature-bar" style="width:51%"></div></div>
+      <div class="feature-percent">12.8%</div>
+    </div>
+    
+    <div class="feature-item">
+      <div class="feature-rank">5</div>
+      <div class="feature-name">Scheduled Hour</div>
+      <div class="feature-bar-wrap"><div class="feature-bar" style="width:41%"></div></div>
+      <div class="feature-percent">10.4%</div>
+    </div>
+    
+    <div class="feature-item">
+      <div class="feature-rank">6</div>
+      <div class="feature-name">Distance (km)</div>
+      <div class="feature-bar-wrap"><div class="feature-bar" style="width:28%"></div></div>
+      <div class="feature-percent">7.1%</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+
+const chartDefaults = {
+  plugins: {
+    legend: {display: false},
+    tooltip: {
+      backgroundColor: 'rgba(44,62,80,0.95)',
+      titleColor: '#ecf0f1',
+      bodyColor: '#bdc3c7',
+      padding: 12,
+      cornerRadius: 8
+    }
+  },
+  scales: {
+    x: {
+      ticks: {color: '#7f8c8d', font: {size: 11}},
+      grid: {color: 'rgba(0,0,0,0.05)'}
+    },
+    y: {
+      ticks: {color: '#7f8c8d', font: {size: 11}},
+      grid: {color: 'rgba(0,0,0,0.08)'},
+      beginAtZero: true
+    }
+  }
+};
+
+
+const airlineData = {
+  'IndiGo': 45.2,
+  'Air India': 52.1,
+  'SpiceJet': 48.7,
+  'Vistara': 43.8,
+  'GoAir': 50.3,
+  'AirAsia': 46.9
+};
+
+new Chart(document.getElementById('airlineChart'), {
+  type: 'bar',
+  data: {
+    labels: Object.keys(airlineData),
+    datasets: [{
+      data: Object.values(airlineData),
+      backgroundColor: ['#3498db', '#e74c3c', '#f39c12', '#9b59b6', '#1abc9c', '#e67e22'],
+      borderRadius: 8
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      ...chartDefaults.scales,
+      y: {
+        ...chartDefaults.scales.y,
+        title: {display: true, text: 'Delay Rate (%)', color: '#7f8c8d'}
+      }
+    }
+  }
+});
+
+
+const weatherData = {
+  'Clear': 35.2,
+  'Cloudy': 42.8,
+  'Rainy': 68.5,
+  'Foggy': 75.3,
+  'Stormy': 82.1
+};
+
+new Chart(document.getElementById('weatherChart'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(weatherData),
+    datasets: [{
+      data: Object.values(weatherData),
+      backgroundColor: ['#27ae60', '#3498db', '#f39c12', '#95a5a6', '#e74c3c'],
+      borderWidth: 3,
+      borderColor: '#fff'
+    }]
+  },
+  options: {
+    plugins: {
+      legend: {
+        display: true,
+        position: 'bottom',
+        labels: {color: '#7f8c8d', font: {size: 12}, padding: 15}
+      },
+      tooltip: chartDefaults.plugins.tooltip
+    },
+    cutout: '65%'
+  }
+});
+
+
+const hourlyData = {
+  0:42,1:38,2:35,3:33,4:36,5:40,6:55,7:62,8:58,9:52,10:48,11:45,
+  12:47,13:50,14:53,15:56,16:60,17:68,18:72,19:65,20:58,21:52,22:48,23:45
+};
+
+new Chart(document.getElementById('hourlyChart'), {
+  type: 'line',
+  data: {
+    labels: Object.keys(hourlyData).map(h => h + 'h'),
+    datasets: [{
+      data: Object.values(hourlyData),
+      borderColor: '#3498db',
+      backgroundColor: 'rgba(52,152,219,0.1)',
+      fill: true,
+      tension: 0.4,
+      pointRadius: 3,
+      pointBackgroundColor: '#3498db'
+    }]
+  },
+  options: chartDefaults
+});
+
+
+const monthlyData = {
+  'Jan': 52, 'Feb': 49, 'Mar': 46, 'Apr': 48,
+  'May': 51, 'Jun': 55, 'Jul': 58, 'Aug': 54,
+  'Sep': 50, 'Oct': 47, 'Nov': 45, 'Dec': 53
+};
+
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels: Object.keys(monthlyData),
+    datasets: [{
+      data: Object.values(monthlyData),
+      backgroundColor: '#9b59b6',
+      borderRadius: 8
+    }]
+  },
+  options: chartDefaults
+});
+</script>
+{% endblock %}

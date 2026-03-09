@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Special Offers & Deals - AeroAirlines{% endblock %}
+{% block styles %}
+<style>
+.page-hero{background:linear-gradient(135deg,#3498db,#2980b9);padding:60px;text-align:center;color:white;}
+.page-hero h1{font-size:42px;font-weight:900;margin-bottom:12px;}
+.page-hero p{font-size:18px;opacity:0.95;}
+.offers-container{padding:60px;max-width:1300px;margin:0 auto;}
+.offers-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;}
+.offer-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);display:flex;transition:all 0.3s;}
+.offer-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,0.12);}
+.offer-visual{width:250px;background:linear-gradient(135deg,#f39c12,#e67e22);display:flex;align-items:center;justify-content:center;position:relative;}
+.offer-visual i{font-size:70px;color:white;}
+.offer-badge{position:absolute;top:15px;right:15px;background:white;color:#e74c3c;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:800;}
+.offer-info{flex:1;padding:30px;}
+.offer-category{color:#3498db;font-size:13px;font-weight:700;text-transform:uppercase;margin-bottom:10px;}
+.offer-title{font-size:24px;font-weight:800;color:#2c3e50;margin-bottom:12px;}
+.offer-desc{font-size:14px;color:#7f8c8d;line-height:1.7;margin-bottom:18px;}
+.offer-features{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+.offer-feature{background:#e8f4f8;color:#3498db;padding:6px 14px;border-radius:15px;font-size:12px;font-weight:600;}
+.offer-bottom{display:flex;justify-content:space-between;align-items:center;}
+.offer-price{font-size:32px;font-weight:900;color:#e74c3c;}
+.offer-price span{font-size:16px;color:#95a5a6;text-decoration:line-through;margin-left:10px;}
+.btn-book{background:#3498db;color:white;border:none;padding:12px 30px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;}
+.btn-book:hover{background:#2980b9;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <h1>🔥 Special Offers & Deals</h1>
+  <p>Exclusive discounts and packages for your next journey</p>
+</div>
+<div class="offers-container">
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="offer-visual" style="background:linear-gradient(135deg,#f39c12,#e67e22);"><i class="fas fa-umbrella-beach"></i><div class="offer-badge">50% OFF</div></div>
+      <div class="offer-info">
+        <div class="offer-category">Summer Special</div>
+        <h3 class="offer-title">Beach Paradise Package</h3>
+        <p class="offer-desc">Escape to sunny beaches! Fly to Goa, Kerala, or Maldives with massive savings. Includes complimentary lounge access.</p>
+        <div class="offer-features"><span class="offer-feature">✓ Free Meals</span><span class="offer-feature">✓ 30kg Baggage</span><span class="offer-feature">✓ Lounge Access</span></div>
+        <div class="offer-bottom"><div class="offer-price">₹4,999 <span>₹9,999</span></div><button class="btn-book" onclick="window.location.href='/flights'">Book Now</button></div>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-visual" style="background:linear-gradient(135deg,#3498db,#2980b9);"><i class="fas fa-snowflake"></i><div class="offer-badge">40% OFF</div></div>
+      <div class="offer-info">
+        <div class="offer-category">Winter Special</div>
+        <h3 class="offer-title">Mountain Retreat</h3>
+        <p class="offer-desc">Experience snow-covered hills! Special rates to Manali, Shimla, Kashmir. Perfect for winter lovers.</p>
+        <div class="offer-features"><span class="offer-feature">✓ Flexible Dates</span><span class="offer-feature">✓ Free Rescheduling</span></div>
+        <div class="offer-bottom"><div class="offer-price">₹5,999 <span>₹9,999</span></div><button class="btn-book" onclick="window.location.href='/flights'">Book Now</button></div>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-visual" style="background:linear-gradient(135deg,#1abc9c,#16a085);"><i class="fas fa-users"></i><div class="offer-badge">BUY 3 GET 1</div></div>
+      <div class="offer-info">
+        <div class="offer-category">Family Deal</div>
+        <h3 class="offer-title">Family Travel Pack</h3>
+        <p class="offer-desc">Travel together, save together! Book 3 adult tickets and get 1 child ticket absolutely free.</p>
+        <div class="offer-features"><span class="offer-feature">✓ All Routes</span><span class="offer-feature">✓ Priority Boarding</span></div>
+        <div class="offer-bottom"><div class="offer-price">₹2,999 <span>per person</span></div><button class="btn-book" onclick="window.location.href='/flights'">Book Now</button></div>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-visual" style="background:linear-gradient(135deg,#9b59b6,#8e44ad);"><i class="fas fa-calendar-week"></i><div class="offer-badge">30% OFF</div></div>
+      <div class="offer-info">
+        <div class="offer-category">Weekend Offer</div>
+        <h3 class="offer-title">Quick Weekend Escape</h3>
+        <p class="offer-desc">Short on time? Perfect for busy professionals. Flat 30% off on all weekend domestic flights.</p>
+        <div class="offer-features"><span class="offer-feature">✓ Friday-Sunday</span><span class="offer-feature">✓ Instant Booking</span></div>
+        <div class="offer-bottom"><div class="offer-price">₹3,499 <span>₹4,999</span></div><button class="btn-book" onclick="window.location.href='/flights'">Book Now</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

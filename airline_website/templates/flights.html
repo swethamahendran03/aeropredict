@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Book Flights - AeroAirlines{% endblock %}
+{% block styles %}
+<style>
+.page-hero{background:linear-gradient(135deg,#3498db,#2980b9);padding:60px;text-align:center;color:white;}
+.page-hero h1{font-size:42px;font-weight:900;}
+.flights-container{padding:60px;max-width:900px;margin:0 auto;background:white;border-radius:20px;margin-top:-30px;box-shadow:0 10px 40px rgba(0,0,0,0.1);}
+.booking-form{display:grid;gap:20px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-group label{font-size:14px;font-weight:600;color:#2c3e50;}
+.form-group input,.form-group select{padding:14px;border:2px solid #e0e6ed;border-radius:10px;font-size:14px;}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:#3498db;}
+.btn-search-flights{background:linear-gradient(135deg,#e74c3c,#c0392b);color:white;border:none;padding:16px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px;}
+.btn-search-flights:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(231,76,60,0.3);}
+.info-box{background:#e8f4f8;padding:20px;border-radius:10px;margin-top:20px;border-left:4px solid #3498db;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-hero"><h1>✈️ Book Your Flight</h1></div>
+<div class="flights-container">
+  <h2 style="margin-bottom:25px;">Flight Booking</h2>
+  <form class="booking-form">
+    <div class="form-row">
+      <div class="form-group"><label>From</label><select required><option>Delhi (DEL)</option><option>Mumbai (BOM)</option><option>Bangalore (BLR)</option></select></div>
+      <div class="form-group"><label>To</label><select required><option>Mumbai (BOM)</option><option>Delhi (DEL)</option><option>Chennai (MAA)</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Departure Date</label><input type="date" required></div>
+      <div class="form-group"><label>Return Date</label><input type="date"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Passengers</label><select><option>1 Adult</option><option>2 Adults</option><option>3 Adults</option></select></div>
+      <div class="form-group"><label>Class</label><select><option>Economy</option><option>Business</option></select></div>
+    </div>
+    <button type="submit" class="btn-search-flights"><i class="fas fa-search"></i> Search Flights</button>
+  </form>
+  <div class="info-box">💡 <strong>Pro Tip:</strong> Check our <a href="/predict" style="color:#3498db;font-weight:600;">AI Delay Predictor</a> before booking to know if your flight might be delayed!</div>
+</div>
+{% endblock %}

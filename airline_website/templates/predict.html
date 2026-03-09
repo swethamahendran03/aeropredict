@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}AI Delay Predictor - AeroAirlines{% endblock %}
+{% block styles %}
+<style>
+.page-hero{background:linear-gradient(135deg,#9b59b6,#8e44ad);padding:60px;text-align:center;color:white;}
+.page-hero h1{font-size:42px;font-weight:900;margin-bottom:15px;}
+.page-hero p{font-size:18px;opacity:0.95;}
+.badge{display:inline-block;background:rgba(255,255,255,0.2);padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:20px;}
+.predict-container{padding:60px;max-width:1000px;margin:0 auto;}
+.predict-card{background:white;padding:40px;border-radius:20px;box-shadow:0 4px 25px rgba(0,0,0,0.08);}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-group.full{grid-column:1/-1;}
+.form-group.half{grid-column:span 2;}
+label{font-size:13px;font-weight:600;color:#2c3e50;display:flex;align-items:center;gap:6px;}
+label i{color:#9b59b6;}
+input,select{padding:12px;border:2px solid #e0e6ed;border-radius:10px;font-size:14px;}
+input:focus,select:focus{outline:none;border-color:#9b59b6;}
+.section-divider{display:flex;align-items:center;gap:14px;margin:24px 0;grid-column:1/-1;}
+.section-divider span{color:#9b59b6;font-size:13px;font-weight:700;text-transform:uppercase;}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,transparent,#e0e6ed,transparent);}
+.range-wrap{display:flex;flex-direction:column;gap:5px;}
+.range-label-row{display:flex;justify-content:space-between;align-items:center;}
+.range-val{color:#9b59b6;font-weight:800;font-size:15px;}
+input[type="range"]{-webkit-appearance:none;appearance:none;height:6px;background:#e0e6ed;border-radius:3px;cursor:pointer;}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:#9b59b6;border-radius:50%;cursor:pointer;}
+.btn-predict{background:linear-gradient(135deg,#9b59b6,#8e44ad);color:white;border:none;padding:16px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:25px;display:flex;align-items:center;justify-content:center;gap:10px;}
+.btn-predict:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(155,89,182,0.4);}
+.loading{display:none;text-align:center;padding:30px;}
+.spinner{width:50px;height:50px;border:4px solid #e0e6ed;border-top-color:#9b59b6;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 15px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.result-box{margin-top:30px;border-radius:16px;padding:30px;display:none;animation:fadeIn 0.5s;border:2px solid;}
+.result-box.on-time{background:#f0fff4;border-color:#48bb78;}
+.result-box.delayed{background:#fff5f5;border-color:#f56565;}
+.result-header{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.result-icon{font-size:48px;}
+.result-status{font-size:32px;font-weight:900;}
+.result-status.on-time{color:#48bb78;}
+.result-status.delayed{color:#f56565;}
+.result-prob{font-size:14px;color:#7f8c8d;margin-top:5px;}
+.prob-section{margin-top:16px;}
+.prob-label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.prob-text{color:#9b59b6;font-weight:800;font-size:16px;}
+.progress-bar-wrap{background:#e0e6ed;border-radius:20px;height:10px;overflow:hidden;}
+.progress-bar{height:100%;border-radius:20px;transition:width 1s;}
+.result-details{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;}
+.result-detail{background:#f8f9fa;border-radius:12px;padding:18px;text-align:center;}
+.result-detail .val{font-size:24px;font-weight:800;color:#9b59b6;margin-bottom:5px;}
+.result-detail .key{font-size:12px;color:#7f8c8d;text-transform:uppercase;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="badge">🤖 91.9% ACCURATE</div>
+  <h1>AI Flight Delay Predictor</h1>
+  <p>Know if your flight will be delayed before you reach the airport</p>
+</div>
+<div class="predict-container">
+  <div class="predict-card">
+    <h2 style="margin-bottom:25px;">Check Flight Delay Probability</h2>
+    <div class="form-grid">
+      <div class="section-divider"><span>Flight Details</span></div>
+      <div class="form-group"><label><i class="fas fa-building"></i> Airline</label><select id="airline">{% for a in airlines %}<option>{{ a }}</option>{% endfor %}</select></div>
+      <div class="form-group"><label><i class="fas fa-plane-departure"></i> From</label><select id="origin">{% for o in origins %}<option>{{ o }}</option>{% endfor %}</select></div>
+      <div class="form-group"><label><i class="fas fa-plane-arrival"></i> To</label><select id="destination">{% for d in destinations %}<option>{{ d }}</option>{% endfor %}</select></div>
+      <div class="form-group"><label><i class="fas fa-clock"></i> Hour</label><div class="range-wrap"><div class="range-label-row"><span style="font-size:12px;color:#7f8c8d">00:00 → 23:00</span><span class="range-val" id="hourVal">08:00</span></div><input type="range" id="scheduled_hour" min="0" max="23" value="8" oninput="document.getElementById('hourVal').textContent=String(this.value).padStart(2,'0')+':00'"></div></div>
+      <div class="form-group"><label><i class="fas fa-calendar-day"></i> Day</label><select id="day_of_week"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></div>
+      <div class="form-group"><label><i class="fas fa-calendar"></i> Month</label><select id="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+      <div class="section-divider"><span>Conditions</span></div>
+      <div class="form-group"><label><i class="fas fa-cloud"></i> Weather</label><select id="weather">{% for w in weather_types %}<option>{{ w }}</option>{% endfor %}</select></div>
+      <div class="form-group"><label><i class="fas fa-route"></i> Distance</label><div class="range-wrap"><div class="range-label-row"><span style="font-size:12px;color:#7f8c8d">200-3000 km</span><span class="range-val" id="distVal">1000 km</span></div><input type="range" id="distance_km" min="200" max="3000" value="1000" step="50" oninput="document.getElementById('distVal').textContent=this.value+' km'"></div></div>
+      <div class="form-group"><label><i class="fas fa-traffic-light"></i> Traffic</label><div class="range-wrap"><div class="range-label-row"><span style="font-size:12px;color:#7f8c8d">1-10</span><span class="range-val" id="trafficVal">5</span></div><input type="range" id="air_traffic_level" min="1" max="10" value="5" oninput="document.getElementById('trafficVal').textContent=this.value"></div></div>
+      <div class="form-group"><label><i class="fas fa-history"></i> Prev Delay</label><div class="range-wrap"><div class="range-label-row"><span style="font-size:12px;color:#7f8c8d">0-120 min</span><span class="range-val" id="prevDelayVal">0 min</span></div><input type="range" id="previous_flight_delay" min="0" max="120" value="0" oninput="document.getElementById('prevDelayVal').textContent=this.value+' min'"></div></div>
+      <div class="form-group"><label><i class="fas fa-plane"></i> Aircraft Age</label><div class="range-wrap"><div class="range-label-row"><span style="font-size:12px;color:#7f8c8d">1-20 yrs</span><span class="range-val" id="ageVal">5 yrs</span></div><input type="range" id="aircraft_age_years" min="1" max="20" value="5" oninput="document.getElementById('ageVal').textContent=this.value+' yrs'"></div></div>
+    </div>
+    <button class="btn-predict" onclick="predict()"><i class="fas fa-brain"></i> Check Delay Probability</button>
+    <div class="loading" id="loading"><div class="spinner"></div><p style="color:#7f8c8d;">Analyzing...</p></div>
+    <div class="result-box" id="resultBox">
+      <div class="result-header"><div class="result-icon" id="resultIcon"></div><div><div class="result-status" id="resultStatus"></div><div class="result-prob" id="resultMessage"></div></div></div>
+      <div class="prob-section"><div class="prob-label-row"><span style="font-size:13px;color:#7f8c8d;font-weight:600;">Delay Probability</span><span class="prob-text" id="probText"></span></div><div class="progress-bar-wrap"><div class="progress-bar" id="probBar" style="width:0%"></div></div></div>
+      <div class="result-details" id="resultDetails"></div>
+    </div>
+  </div>
+</div>
+<script>
+async function predict(){const btn=document.querySelector('.btn-predict');const loading=document.getElementById('loading');const resultBox=document.getElementById('resultBox');btn.style.display='none';loading.style.display='block';resultBox.style.display='none';const payload={airline:document.getElementById('airline').value,origin:document.getElementById('origin').value,destination:document.getElementById('destination').value,scheduled_hour:document.getElementById('scheduled_hour').value,day_of_week:document.getElementById('day_of_week').value,month:document.getElementById('month').value,distance_km:document.getElementById('distance_km').value,weather:document.getElementById('weather').value,air_traffic_level:document.getElementById('air_traffic_level').value,previous_flight_delay:document.getElementById('previous_flight_delay').value,aircraft_age_years:document.getElementById('aircraft_age_years').value};try{const res=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await res.json();loading.style.display='none';btn.style.display='flex';if(!data.success){alert('Error: '+data.error);return;}const isDelayed=data.prediction===1;resultBox.className='result-box '+(isDelayed?'delayed':'on-time');resultBox.style.display='block';document.getElementById('resultIcon').textContent=isDelayed?'🔴':'🟢';document.getElementById('resultStatus').textContent=data.status;document.getElementById('resultStatus').className='result-status '+(isDelayed?'delayed':'on-time');document.getElementById('resultMessage').textContent=data.message;document.getElementById('probText').textContent=data.delay_prob+'%';setTimeout(()=>{document.getElementById('probBar').style.width=data.delay_prob+'%';document.getElementById('probBar').style.background=isDelayed?'linear-gradient(90deg,#f56565,#e53e3e)':'linear-gradient(90deg,#48bb78,#38a169)';},100);document.getElementById('resultDetails').innerHTML=`<div class="result-detail"><div class="val">${payload.airline}</div><div class="key">Airline</div></div><div class="result-detail"><div class="val">${payload.origin} → ${payload.destination}</div><div class="key">Route</div></div><div class="result-detail"><div class="val">${data.delay_prob}%</div><div class="key">Probability</div></div>`;resultBox.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){loading.style.display='none';btn.style.display='flex';alert('Connection error');console.error(e);}}
+</script>
+{% endblock %}

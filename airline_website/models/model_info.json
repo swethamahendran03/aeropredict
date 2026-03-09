@@ -1,0 +1,59 @@
+{
+  "best_model": "Decision Tree",
+  "accuracy": 0.915,
+  "all_models": {
+    "Random Forest": 0.914,
+    "Decision Tree": 0.915,
+    "Logistic Regression": 0.779
+  },
+  "airlines": [
+    "Air India",
+    "AirAsia India",
+    "GoAir",
+    "IndiGo",
+    "SpiceJet",
+    "Vistara"
+  ],
+  "origins": [
+    "BLR",
+    "BOM",
+    "CCU",
+    "COK",
+    "DEL",
+    "HYD",
+    "MAA",
+    "PNQ"
+  ],
+  "destinations": [
+    "BLR",
+    "BOM",
+    "CCU",
+    "COK",
+    "DEL",
+    "HYD",
+    "MAA",
+    "PNQ"
+  ],
+  "weather_types": [
+    "Clear",
+    "Cloudy",
+    "Foggy",
+    "Rainy",
+    "Stormy"
+  ],
+  "feature_columns": [
+    "airline_enc",
+    "origin_enc",
+    "dest_enc",
+    "scheduled_hour",
+    "day_of_week",
+    "month",
+    "distance_km",
+    "weather_enc",
+    "air_traffic_level",
+    "previous_flight_delay",
+    "aircraft_age_years"
+  ],
+  "training_samples": 4000,
+  "test_samples": 1000
+}

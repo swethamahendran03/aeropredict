@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Contact Us - AeroAirlines{% endblock %}
+{% block styles %}
+<style>
+.page-hero{background:linear-gradient(135deg,#3498db,#2980b9);padding:60px;text-align:center;color:white;}
+.page-hero h1{font-size:42px;font-weight:900;}
+.contact-container{padding:60px;max-width:800px;margin:0 auto;}
+.contact-form{background:white;padding:40px;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.08);}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-weight:600;margin-bottom:8px;color:#2c3e50;}
+.form-group input,.form-group textarea{width:100%;padding:12px;border:2px solid #e0e6ed;border-radius:10px;font-size:14px;}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:#3498db;}
+.btn-submit{background:#3498db;color:white;border:none;padding:14px 40px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;}
+.btn-submit:hover{background:#2980b9;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-hero"><h1>Contact Us</h1></div>
+<div class="contact-container">
+  <div class="contact-form">
+    <h2 style="margin-bottom:25px;">Get in Touch</h2>
+    <form>
+      <div class="form-group"><label>Name</label><input type="text" required></div>
+      <div class="form-group"><label>Email</label><input type="email" required></div>
+      <div class="form-group"><label>Subject</label><input type="text" required></div>
+      <div class="form-group"><label>Message</label><textarea rows="5" required></textarea></div>
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block title %}AeroAirlines - Book Flights, Explore Destinations{% endblock %}
+{% block styles %}
+<style>
+/* HERO */
+.hero{background:linear-gradient(135deg,rgba(52,152,219,0.95),rgba(41,128,185,0.95)),url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');background-size:cover;background-position:center;padding:100px 60px;color:white;text-align:center;}
+.hero h1{font-size:56px;font-weight:900;margin-bottom:20px;line-height:1.2;}
+.hero p{font-size:20px;opacity:0.95;max-width:700px;margin:0 auto 35px;}
+.search-box{background:white;border-radius:16px;padding:35px;max-width:900px;margin:0 auto;box-shadow:0 15px 50px rgba(0,0,0,0.2);}
+.search-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:15px;align-items:end;}
+.form-field{text-align:left;}
+.form-field label{display:block;color:#5a6c7d;font-size:13px;font-weight:600;margin-bottom:6px;}
+.form-field input,.form-field select{width:100%;padding:12px 14px;border:2px solid #e0e6ed;border-radius:10px;font-size:14px;color:#2c3e50;transition:border 0.3s;}
+.form-field input:focus,.form-field select:focus{outline:none;border-color:#3498db;}
+.btn-search{background:linear-gradient(135deg,#e74c3c,#c0392b);color:white;border:none;padding:14px 35px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.3s;}
+.btn-search:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(231,76,60,0.4);}
+
+/* OFFERS SECTION */
+.offers{padding:80px 60px;background:white;}
+.section-header{text-align:center;margin-bottom:50px;}
+.section-tag{display:inline-block;background:#fef5e7;color:#f39c12;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:12px;}
+.section-title{font-size:38px;font-weight:900;color:#2c3e50;margin-bottom:12px;}
+.section-subtitle{font-size:17px;color:#7f8c8d;max-width:650px;margin:0 auto;}
+.offers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1300px;margin:0 auto;}
+.offer-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:all 0.3s;cursor:pointer;}
+.offer-card:hover{transform:translateY(-8px);box-shadow:0 12px 35px rgba(0,0,0,0.15);}
+.offer-image{height:220px;background:linear-gradient(135deg,#3498db,#2980b9);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.offer-image.summer{background:linear-gradient(135deg,#f39c12,#e67e22);}
+.offer-image.winter{background:linear-gradient(135deg,#3498db,#2980b9);}
+.offer-image.weekend{background:linear-gradient(135deg,#9b59b6,#8e44ad);}
+.offer-image.family{background:linear-gradient(135deg,#1abc9c,#16a085);}
+.offer-image.business{background:linear-gradient(135deg,#34495e,#2c3e50);}
+.offer-image.early{background:linear-gradient(135deg,#e74c3c,#c0392b);}
+.offer-image i{font-size:80px;color:white;opacity:0.9;}
+.offer-badge{position:absolute;top:15px;right:15px;background:rgba(255,255,255,0.95);color:#e74c3c;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:800;}
+.offer-content{padding:25px;}
+.offer-title{font-size:22px;font-weight:800;color:#2c3e50;margin-bottom:10px;}
+.offer-desc{font-size:14px;color:#7f8c8d;line-height:1.6;margin-bottom:15px;}
+.offer-details{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.offer-price{font-size:28px;font-weight:900;color:#3498db;}
+.offer-price span{font-size:16px;color:#95a5a6;text-decoration:line-through;margin-left:8px;}
+.offer-validity{font-size:12px;color:#95a5a6;}
+.btn-book-offer{background:#3498db;color:white;border:none;padding:12px 0;border-radius:10px;width:100%;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.3s;}
+.btn-book-offer:hover{background:#2980b9;transform:translateY(-2px);}
+
+/* WHY CHOOSE US */
+.why-choose{padding:80px 60px;background:#f8f9fa;}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;max-width:1300px;margin:0 auto;}
+.feature-box{background:white;padding:30px;border-radius:16px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.05);transition:all 0.3s;}
+.feature-box:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,0.1);}
+.feature-icon{width:65px;height:65px;background:linear-gradient(135deg,#3498db,#2980b9);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:white;font-size:28px;}
+.feature-title{font-size:18px;font-weight:700;color:#2c3e50;margin-bottom:8px;}
+.feature-desc{font-size:13px;color:#7f8c8d;line-height:1.6;}
+
+@media(max-width:768px){.search-form{grid-template-columns:1fr;}.offers-grid,.features-grid{grid-template-columns:1fr;}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>Fly to Your Dream Destination</h1>
+  <p>Book flights to 150+ destinations worldwide. Experience comfort, safety, and exceptional service with AeroAirlines.</p>
+  <div class="search-box">
+    <form class="search-form" action="/flights" method="get">
+      <div class="form-field">
+        <label><i class="fas fa-plane-departure"></i> From</label>
+        <select name="from" required>
+          <option value="">Select City</option>
+          <option value="DEL">Delhi (DEL)</option>
+          <option value="BOM">Mumbai (BOM)</option>
+          <option value="BLR">Bangalore (BLR)</option>
+          <option value="MAA">Chennai (MAA)</option>
+          <option value="HYD">Hyderabad (HYD)</option>
+          <option value="CCU">Kolkata (CCU)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label><i class="fas fa-plane-arrival"></i> To</label>
+        <select name="to" required>
+          <option value="">Select City</option>
+          <option value="DEL">Delhi (DEL)</option>
+          <option value="BOM">Mumbai (BOM)</option>
+          <option value="BLR">Bangalore (BLR)</option>
+          <option value="MAA">Chennai (MAA)</option>
+          <option value="HYD">Hyderabad (HYD)</option>
+          <option value="CCU">Kolkata (CCU)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label><i class="fas fa-calendar"></i> Departure</label>
+        <input type="date" name="date" required>
+      </div>
+      <button type="submit" class="btn-search"><i class="fas fa-search"></i> Search</button>
+    </form>
+  </div>
+</div>
+
+<div class="offers">
+  <div class="section-header">
+    <span class="section-tag">🔥 SPECIAL OFFERS</span>
+    <h2 class="section-title">Unmissable Deals & Offers</h2>
+    <p class="section-subtitle">Book now and save big on your next journey. Limited time offers on select routes!</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="offer-image summer">
+        <i class="fas fa-umbrella-beach"></i>
+        <div class="offer-badge">50% OFF</div>
+      </div>
+      <div class="offer-content">
+        <h3 class="offer-title">Summer Vacation Special</h3>
+        <p class="offer-desc">Escape to paradise! Fly to Goa, Kerala, or Maldives with huge savings this summer season.</p>
+        <div class="offer-details">
+          <div class="offer-price">₹4,999 <span>₹9,999</span></div>
+          <div class="offer-validity">Valid till June 30</div>
+        </div>
+        <button class="btn-book-offer" onclick="window.location.href='/flights'">Book Now</button>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-image winter">
+        <i class="fas fa-snowflake"></i>
+        <div class="offer-badge">40% OFF</div>
+      </div>
+      <div class="offer-content">
+        <h3 class="offer-title">Winter Wonderland</h3>
+        <p class="offer-desc">Experience snow-covered destinations. Special rates to Manali, Shimla, and Kashmir.</p>
+        <div class="offer-details">
+          <div class="offer-price">₹5,999 <span>₹9,999</span></div>
+          <div class="offer-validity">Valid till Dec 31</div>
+        </div>
+        <button class="btn-book-offer" onclick="window.location.href='/flights'">Book Now</button>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-image weekend">
+        <i class="fas fa-calendar-week"></i>
+        <div class="offer-badge">30% OFF</div>
+      </div>
+      <div class="offer-content">
+        <h3 class="offer-title">Weekend Getaway</h3>
+        <p class="offer-desc">Quick escapes for busy professionals. Flat 30% off on weekend domestic flights.</p>
+        <div class="offer-details">
+          <div class="offer-price">₹3,499 <span>₹4,999</span></div>
+          <div class="offer-validity">Every Weekend</div>
+        </div>
+        <button class="btn-book-offer" onclick="window.location.href='/flights'">Book Now</button>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-image family">
+        <i class="fas fa-users"></i>
+        <div class="offer-badge">BUY 3 GET 1</div>
+      </div>
+      <div class="offer-content">
+        <h3 class="offer-title">Family Pack Deal</h3>
+        <p class="offer-desc">Travel together, save together! Book 3 tickets and get 1 absolutely free for family trips.</p>
+        <div class="offer-details">
+          <div class="offer-price">₹2,999 <span>per person</span></div>
+          <div class="offer-validity">All Routes</div>
+        </div>
+        <button class="btn-book-offer" onclick="window.location.href='/flights'">Book Now</button>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-image business">
+        <i class="fas fa-briefcase"></i>
+        <div class="offer-badge">PREMIUM</div>
+      </div>
+      <div class="offer-content">
+        <h3 class="offer-title">Business Class Upgrade</h3>
+        <p class="offer-desc">Upgrade to Business Class at just ₹2,000 extra. Luxury travel at affordable prices!</p>
+        <div class="offer-details">
+          <div class="offer-price">+₹2,000 <span>upgrade</span></div>
+          <div class="offer-validity">Limited Seats</div>
+        </div>
+        <button class="btn-book-offer" onclick="window.location.href='/flights'">Book Now</button>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-image early">
+        <i class="fas fa-clock"></i>
+        <div class="offer-badge">EARLY BIRD</div>
+      </div>
+      <div class="offer-content">
+        <h3 class="offer-title">Early Bird Special</h3>
+        <p class="offer-desc">Book 30 days in advance and save up to ₹3,000 on international flights!</p>
+        <div class="offer-details">
+          <div class="offer-price">Save ₹3K <span>extra</span></div>
+          <div class="offer-validity">Advance Booking</div>
+        </div>
+        <button class="btn-book-offer" onclick="window.location.href='/flights'">Book Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="why-choose">
+  <div class="section-header">
+    <span class="section-tag">✈️ WHY CHOOSE US</span>
+    <h2 class="section-title">Travel with Confidence</h2>
+    <p class="section-subtitle">Experience the AeroAirlines difference with our world-class services</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-box">
+      <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3 class="feature-title">Safe & Secure</h3>
+      <p class="feature-desc">Your safety is our priority. Strict hygiene protocols and safety measures.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon"><i class="fas fa-clock"></i></div>
+      <h3 class="feature-title">On-Time Guarantee</h3>
+      <p class="feature-desc">98% on-time performance. We value your time as much as you do.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon"><i class="fas fa-tags"></i></div>
+      <h3 class="feature-title">Best Prices</h3>
+      <p class="feature-desc">Competitive fares with no hidden charges. Best deals guaranteed.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon"><i class="fas fa-brain"></i></div>
+      <h3 class="feature-title">AI Predictions</h3>
+      <p class="feature-desc">Check flight delays with 91.9% accuracy using our AI system.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
